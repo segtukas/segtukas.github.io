@@ -151,6 +151,32 @@ a {
   display: block;
 }
 
+.contact-form .form-result-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #111;
+  font-size: 0.95rem;
+}
+
+.contact-form .form-result-table th,
+.contact-form .form-result-table td {
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d1d5db;
+  text-align: left;
+  vertical-align: top;
+}
+
+.contact-form .form-result-table thead th {
+  background: #e9edf2;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.contact-form .form-result-table tbody th {
+  width: 38%;
+  background: #f2f4f7;
+}
+
 .contact-form .form-control.is-invalid,
 .contact-form .form-control.is-invalid:focus {
   border-color: #dc3545;

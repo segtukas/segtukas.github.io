@@ -361,7 +361,6 @@
         feedback.textContent = "";
       });
       validationSummary.textContent = "";
-      formResult.innerHTML = "";
     }
 
     function resetRatings() {
@@ -378,6 +377,7 @@
     if (resetButton) {
       resetButton.addEventListener("click", function () {
         window.setTimeout(function () {
+          formResult.innerHTML = "";
           clearValidationState();
           resetRatings();
           updateSubmitButton(false);
@@ -444,13 +444,19 @@
       );
 
       formResult.innerHTML =
-        "<strong>Vardas:</strong> " + escapeHtml(formObject.vardas) + "<br>" +
-        "<strong>Pavardė:</strong> " + escapeHtml(formObject.pavarde) + "<br>" +
-        "<strong>El. paštas:</strong> " + escapeHtml(formObject.elPastas) + "<br>" +
-        "<strong>Tel. Numeris:</strong> " + escapeHtml(formObject.telefonoNumeris) + "<br>" +
-        "<strong>Adresas:</strong> " + escapeHtml(formObject.adresas) + "<br>" +
-        "<strong>" + escapeHtml(formObject.vardas) + " " + escapeHtml(formObject.pavarde) +
-        ":</strong> vidurkis " + formattedAverage;
+        "<table class=\"form-result-table\">" +
+        "<thead><tr><th colspan=\"2\">Pateikti kontaktų duomenys</th></tr></thead>" +
+        "<tbody>" +
+        "<tr><th>Vardas</th><td>" + escapeHtml(formObject.vardas) + "</td></tr>" +
+        "<tr><th>Pavardė</th><td>" + escapeHtml(formObject.pavarde) + "</td></tr>" +
+        "<tr><th>El. paštas</th><td>" + escapeHtml(formObject.elPastas) + "</td></tr>" +
+        "<tr><th>Tel. numeris</th><td>" + escapeHtml(formObject.telefonoNumeris) + "</td></tr>" +
+        "<tr><th>Adresas</th><td>" + escapeHtml(formObject.adresas) + "</td></tr>" +
+        "<tr><th>Dizainas</th><td>" + escapeHtml(formObject.dizainoIvertinimas) + "/10</td></tr>" +
+        "<tr><th>Patogumas</th><td>" + escapeHtml(formObject.patogumoIvertinimas) + "/10</td></tr>" +
+        "<tr><th>Informatyvumas</th><td>" + escapeHtml(formObject.informatyvumoIvertinimas) + "/10</td></tr>" +
+        "<tr><th>Vidurkis</th><td><strong>" + escapeHtml(formattedAverage) + "/10</strong></td></tr>" +
+        "</tbody></table>";
 
       contactForm.reset();
       resetRatings();
